@@ -1,24 +1,48 @@
-This is a Kotlin Multiplatform project targeting Android, iOS.
+# All Translator (Kotlin Multiplatform)
 
-* [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+Modern rebuild of **Language Translator - Offline** as a Kotlin Multiplatform (KMM) app with Compose Multiplatform UI for Android and iOS.
 
-* [/shared](./shared/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./shared/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./shared/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./shared/src/jvmMain/kotlin)
-    folder is the appropriate location.
+## Features
 
-### Running the apps
+| Feature | Android | iOS |
+|--------|---------|-----|
+| Text translation (100+ languages online) | Yes | Yes |
+| Offline text packs (ML Kit) | Yes | Download UI (online fallback) |
+| Split conversation mode | Yes | Yes |
+| Translation history | Yes | Yes |
+| Dictionary (English) | Yes | Yes |
+| Voice input / TTS | Yes | Stub |
+| Camera / photo OCR | Yes | Planned |
+| Onboarding | Yes | Yes |
+| Auto / Online / Offline modes | Yes | Yes |
 
-Use the run configurations provided by the run widget in your IDE's toolbar. You can also use these commands and options:
+## Architecture
 
-- Android app: `./gradlew :androidApp:assembleDebug`
-- iOS app: open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+- **UI**: Compose Multiplatform, Material 3, bottom navigation
+- **DI**: Koin
+- **Network**: Ktor (MyMemory translation API, Free Dictionary API)
+- **Offline (Android)**: Google ML Kit Translate
+- **OCR (Android)**: ML Kit Text Recognition
+- **Persistence**: Multiplatform Settings (history, preferences, downloaded pack markers)
 
----
+## Run
 
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+```bash
+./gradlew :androidApp:assembleDebug
+```
+
+Android application id: `com.developersol.all.language.translator` (matches Play Store listing).
+
+iOS: open `iosApp` in Xcode and run (shared framework `Shared`).
+
+## Notes
+
+- Voice recognition uses the system speech APIs on Android and typically requires internet for STT.
+- Offline translation on Android downloads ML Kit models; use **Offline** tab to download packs.
+- For production, consider Google Cloud Translation / Play billing / ads integration from the legacy app.
+
+## Project structure
+
+- `shared/` — common UI, ViewModels, repositories, platform `expect/actual`
+- `androidApp/` — Android entry, permissions, camera/gallery launchers
+- `iosApp/` — iOS SwiftUI shell

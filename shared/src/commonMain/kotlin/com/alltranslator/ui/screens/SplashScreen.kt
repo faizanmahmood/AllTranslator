@@ -84,3 +84,4 @@ fun SplashScreen(
         }
     }
 }
+// Comment added by faizan mahmood

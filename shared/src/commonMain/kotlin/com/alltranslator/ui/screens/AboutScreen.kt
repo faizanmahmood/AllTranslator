@@ -183,6 +183,6 @@ private fun AboutActionCard(
         ) {
             Icon(icon, contentDescription = label, tint = MaterialTheme.colorScheme.primary)
         }
-        Text(label, style = StitchType.listTitle)
+        Text(label, style = StitchType.listTitle)// Add comment for FF-03
     }
 }
